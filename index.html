@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>드라이브 GRE 영단어</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #141b29;
+    --surface-2: #1c2638;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f5f7fb;
+    --muted: #98a4b8;
+    --accent: #4f9cff;
+    --accent-soft: rgba(79, 156, 255, 0.16);
+    --green: #3ddc97;
+    --amber: #ffb84d;
+    --danger: #ff6b6b;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #5b677a;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --green: #059669;
+      --amber: #d97706;
+      --danger: #dc2626;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    min-height: 100dvh;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    flex: 1;
+  }
+
+  @media (min-width: 860px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      align-items: start;
+      gap: 20px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  /* Top status bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .badge.accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+
+  .badge.live {
+    color: var(--green);
+  }
+
+  .controls-mini {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .chip-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Main word stage */
+  .stage {
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .phase-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .phase-pill.word { color: var(--amber); }
+  .phase-pill.example { color: var(--green); }
+
+  .word-text {
+    font-size: clamp(2.3rem, 9.5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+    word-break: break-word;
+  }
+
+  .phonetic-row {
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  .timer-bar {
+    width: min(260px, 75%);
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.22);
+    margin-top: 18px;
+    overflow: hidden;
+  }
+
+  .timer-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--amber);
+    transition: width 0.08s linear;
+  }
+
+  .meaning-box {
+    margin-top: 22px;
+    width: 100%;
+    max-width: 600px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+  }
+
+  .meaning-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .meaning-kr {
+    font-size: clamp(1.25rem, 4.5vw, 1.65rem);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+
+  .example-en {
+    font-size: clamp(1.1rem, 4.2vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+
+  .example-kr {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  /* Primary driving controls */
+  .drive-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    min-height: 62px;
+    border: none;
+    border-radius: 18px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-primary.paused {
+    background: var(--green);
+    color: #062116;
+  }
+
+  .btn-primary.running {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .secondary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .btn-sub {
+    min-height: 46px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .helper-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  /* Side panel: Set selector & 10-word list */
+  .side-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .set-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .set-btn {
+    padding: 9px 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .set-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .word-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .word-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  .word-item.current {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .word-item-left {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .word-num {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    width: 18px;
+    flex-shrink: 0;
+  }
+
+  .word-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .word-mean {
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="card">
+      <div class="topbar">
+        <div class="badges">
+          <span class="badge accent" id="setBadge">Set 1 / 10</span>
+          <span class="badge" id="roundBadge">1 / 10회 반복</span>
+          <span class="badge" id="wordBadge">1 / 10단어</span>
+        </div>
+        <div class="controls-mini">
+          <button class="chip-btn" id="rateBtn" type="button">속도 1.0x</button>
+          <button class="chip-btn active" id="voiceBtn" type="button">음성 ON</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="statusText">대기 중 · 시작 버튼을 한 번 누르면 무터치로 진행됩니다</span>
+          <span id="totalProgressText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="phase-pill" id="phasePill">준비됨</div>
+        <h1 class="word-text" id="wordText">mitigate</h1>
+        <div class="phonetic-row" id="phoneticText">/ˈmɪtɪɡeɪt/ · 동사</div>
+
+        <div class="timer-bar" id="timerBar">
+          <div class="timer-bar-fill" id="timerFill"></div>
+        </div>
+
+        <div class="meaning-box" id="meaningBox">
+          <div class="meaning-kr" id="meaningKr">(피해·위험 등을) 완화하다, 줄이다</div>
+          <p class="example-en" id="exampleEn">New technology can mitigate human error.</p>
+          <p class="example-kr" id="exampleKr">새로운 기술은 인적 오류를 줄여 줄 수 있다.</p>
+        </div>
+      </div>
+
+      <div class="drive-controls">
+        <button class="btn-primary paused" id="mainBtn" type="button">▶ 학습 시작 (무터치 자동 진행)</button>
+        <div class="secondary-row">
+          <button class="btn-sub" id="prevWordBtn" type="button">◀ 이전 단어</button>
+          <button class="btn-sub" id="nextWordBtn" type="button">다음 단어 ▶</button>
+          <button class="btn-sub" id="resetRoundBtn" type="button">회차 초기화</button>
+        </div>
+      </div>
+
+      <div class="helper-note">
+        단어 표시(2초) → 뜻·예문 표시 및 읽기 → 다음 단어 순서로 자동 진행됩니다.<br>
+        100단어(Set 1~10)를 순서대로 2회 반복합니다.
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="side-title">
+        <span>GRE 세트 선택 (총 100단어)</span>
+        <span style="font-size:12px; color:var(--muted); font-weight:600;" id="sideSetLabel">Set 1</span>
+      </div>
+      <div class="set-grid" id="setGrid"></div>
+      <div class="word-list" id="wordList"></div>
+    </aside>
+  </div>
+
+<script>
+const SETS = [
+  // Set 1: 모닝콜 복습 + 핵심 GRE
+  [
+    { w: "mitigate", p: "/ˈmɪtɪɡeɪt/", pos: "동사", m: "(피해·위험 등을) 완화하다, 줄이다", ex: "New technology can mitigate human error in the factory.", exKr: "새로운 기술은 공장에서의 인적 오류를 줄여 줄 수 있다." },
+    { w: "streamline", p: "/ˈstriːmlaɪn/", pos: "동사", m: "간소화하다, 효율화하다", ex: "AI tools streamline our workflow and boost efficiency.", exKr: "AI 도구는 업무 흐름을 간소화하고 효율을 높여 준다." },
+    { w: "resilient", p: "/rɪˈzɪliənt/", pos: "형용사", m: "회복력이 있는, 탄력적인", ex: "She remained resilient despite facing sudden market setbacks.", exKr: "그녀는 갑작스러운 시장 악재에도 회복력을 잃지 않았다." },
+    { w: "anticipate", p: "/ænˈtɪsɪpeɪt/", pos: "동사", m: "예상하다, 미리 대비하다", ex: "We anticipate major changes in automation over the next decade.", exKr: "우리는 향후 10년간 자동화 분야의 큰 변화를 예상한다." },
+    { w: "leverage", p: "/ˈlevərɪdʒ/", pos: "동사", m: "(자원 등을) 지렛대로 삼아 활용하다", ex: "We can leverage our data to predict equipment failures early.", exKr: "우리는 데이터를 활용해 설비 고장을 조기에 예측할 수 있다." },
+    { w: "pivotal", p: "/ˈpɪvətl/", pos: "형용사", m: "중추적인, 전환점이 되는", ex: "The new sensor system played a pivotal role in reducing defects.", exKr: "새 센서 시스템은 불량을 줄이는 데 중추적인 역할을 했다." },
+    { w: "ubiquitous", p: "/juːˈbɪkwɪtəs/", pos: "형용사", m: "어디에나 있는, 편재하는", ex: "Smart sensors have become ubiquitous across modern manufacturing plants.", exKr: "스마트 센서는 현대 제조 공장에 어디에나 자리 잡았다." },
+    { w: "pragmatic", p: "/præɡˈmætɪk/", pos: "형용사", m: "실용적인, 현실적인", ex: "Our team took a pragmatic approach to solving the bottleneck.", exKr: "우리 팀은 병목 현상을 해결하기 위해 실용적인 접근을 택했다." },
+    { w: "expedite", p: "/ˈekspədaɪt/", pos: "동사", m: "신속히 처리하다, 앞당기다", ex: "We need to expedite the inspection process before Friday.", exKr: "금요일 전까지 점검 절차를 신속히 진행해야 한다." },
+    { w: "proliferate", p: "/prəˈlɪfəreɪt/", pos: "동사", m: "급증하다, 빠르게 확산되다", ex: "Electric vehicles have proliferated rapidly in global markets.", exKr: "전기차가 글로벌 시장에서 빠르게 확산되고 있다." }
+  ],
+  // Set 2
+  [
+    { w: "alleviate", p: "/əˈliːvieɪt/", pos: "동사", m: "(고통·부담 등을) 완화하다, 덜어주다", ex: "Automated scheduling helped alleviate the workload of engineers.", exKr: "자동 일정 관리는 엔지니어들의 업무 부담을 덜어 주었다." },
+    { w: "discrepancy", p: "/dɪˈskrepənsi/", pos: "명사", m: "불일치, 차이", ex: "There was a slight discrepancy between the report and actual output.", exKr: "보고서와 실제 생산량 사이에 약간의 차이가 있었다." },
+    { w: "viable", p: "/ˈvaɪəbl/", pos: "형용사", m: "실현 가능한, 생존 가능한", ex: "Solar power is now an economically viable option for factories.", exKr: "태양광 발전은 이제 공장에 경제적으로 실현 가능한 선택지다." },
+    { w: "conducive", p: "/kənˈduːsɪv/", pos: "형용사", m: "~에 도움이 되는, 이바지하는", ex: "A quiet environment is conducive to deep concentration.", exKr: "조용한 환경은 깊은 집중에 도움이 된다." },
+    { w: "ephemeral", p: "/ɪˈfemərəl/", pos: "형용사", m: "수명이 짧은, 덧없는", ex: "Trends in consumer electronics are often ephemeral.", exKr: "소비자 가전 분야의 유행은 금방 지나가는 경우가 많다." },
+    { w: "corroborate", p: "/kəˈrɒbəreɪt/", pos: "동사", m: "(증거로) 입증하다, 뒷받침하다", ex: "Recent test results corroborate our initial engineering hypothesis.", exKr: "최근 시험 결과는 우리의 초기 공학 가설을 뒷받침한다." },
+    { w: "ambiguous", p: "/æmˈbɪɡjuəs/", pos: "형용사", m: "모호한, 두 가지로 해석되는", ex: "The contract contained ambiguous terms that caused confusion.", exKr: "계약서에 모호한 조항이 있어 혼란을 초래했다." },
+    { w: "bolster", p: "/ˈbəʊlstər/", pos: "동사", m: "강화하다, 북돋우다", ex: "Strong quarterly earnings helped bolster investor confidence.", exKr: "탄탄한 분기 실적이 투자자 신뢰를 높이는 데 도움이 됐다." },
+    { w: "candid", p: "/ˈkændɪd/", pos: "형용사", m: "솔직한, 거리낌 없는", ex: "I appreciate your candid feedback on the project plan.", exKr: "프로젝트 계획에 대한 솔직한 의견에 감사드린다." },
+    { w: "detrimental", p: "/ˌdetrɪˈmentl/", pos: "형용사", m: "해로운, 손해를 끼치는", ex: "Lack of sleep can be detrimental to decision making.", exKr: "수면 부족은 의사 결정에 해로울 수 있다." }
+  ],
+  // Set 3
+  [
+    { w: "eloquent", p: "/ˈeləkwənt/", pos: "형용사", m: "유창한, 설득력 있는", ex: "The director gave an eloquent speech about future innovation.", exKr: "본부장은 미래 혁신에 대해 설득력 있는 연설을 했다." },
+    { w: "exacerbate", p: "/ɪɡˈzæsərbeɪt/", pos: "동사", m: "(문제를) 악화시키다", ex: "Ignoring minor vibration issues will exacerbate machine wear.", exKr: "작은 진동 문제를 무시하면 설비 마모가 악화될 것이다." },
+    { w: "frugal", p: "/ˈfruːɡl/", pos: "형용사", m: "검소한, 절약하는", ex: "Being frugal with energy cuts operating costs significantly.", exKr: "에너지를 아껴 쓰면 운영 비용을 크게 줄일 수 있다." },
+    { w: "gregarious", p: "/ɡrɪˈɡeəriəs/", pos: "형용사", m: "사교적인, 어울리기 좋아하는", ex: "His gregarious personality made everyone at the dinner comfortable.", exKr: "그의 사교적인 성격 덕분에 회식 자리의 모두가 편해졌다." },
+    { w: "hackneyed", p: "/ˈhæknid/", pos: "형용사", m: "진부한, 뻔한", ex: "We should avoid hackneyed slogans in the presentation.", exKr: "발표에서는 진부한 구호를 피해야 한다." },
+    { w: "immutable", p: "/ɪˈmjuːtəbl/", pos: "형용사", m: "불변의, 바꿀 수 없는", ex: "Safety standards are an immutable priority on the shop floor.", exKr: "안전 기준은 현장에서 결코 타협할 수 없는 최우선 가치다." },
+    { w: "juxtapose", p: "/ˌdʒʌkstəˈpəʊz/", pos: "동사", m: "나란히 놓다, 병치하여 비교하다", ex: "The chart juxtaposes last year's output against this year's target.", exKr: "그 도표는 작년 생산량과 올해 목표를 나란히 비교해 준다." },
+    { w: "laconic", p: "/ləˈkɒnɪk/", pos: "형용사", m: "간결한, 말수가 적은", ex: "His laconic reply summed up the entire issue in five words.", exKr: "그의 간결한 답변은 전체 문제를 다섯 단어로 요약했다." },
+    { w: "magnanimous", p: "/mæɡˈnænɪməs/", pos: "형용사", m: "관대한, 도량이 넓은", ex: "The team leader was magnanimous in sharing credit with interns.", exKr: "팀장은 인턴들과 공을 나누는 데 관대했다." },
+    { w: "nebulous", p: "/ˈnebjələs/", pos: "형용사", m: "모호한, 흐릿한", ex: "The timeline remained nebulous until the budget was approved.", exKr: "예산이 승인될 때까지 일정은 불분명한 상태였다." }
+  ],
+  // Set 4
+  [
+    { w: "obsolete", p: "/ˌɒbsəˈliːt/", pos: "형용사", m: "구식의, 더 이상 쓰이지 않는", ex: "Legacy software quickly becomes obsolete in smart factories.", exKr: "구형 소프트웨어는 스마트 팩토리에서 금세 구식이 된다." },
+    { w: "paradox", p: "/ˈpærədɒks/", pos: "명사", m: "역설, 모순되는 진리", ex: "It is a paradox that faster machines sometimes create more bottlenecks.", exKr: "더 빠른 기계가 때때로 더 많은 병목을 만든다는 것은 역설이다." },
+    { w: "quell", p: "/kwel/", pos: "동사", m: "(불안·논란을) 가라앉히다, 진압하다", ex: "Clear data helped quell concerns about the system migration.", exKr: "명확한 데이터가 시스템 이전에 대한 우려를 가라앉혔다." },
+    { w: "reticent", p: "/ˈretɪsnt/", pos: "형용사", m: "말을 아끼는, 과묵한", ex: "He was reticent about the confidential prototype details.", exKr: "그는 기밀 시제품 세부 사항에 대해 말을 아꼈다." },
+    { w: "scrutinize", p: "/ˈskruːtənaɪz/", pos: "동사", m: "면밀히 조사하다, 꼼꼼히 살피다", ex: "Auditors will scrutinize every safety log before certification.", exKr: "심사관들은 인증 전에 모든 안전 기록을 면밀히 살필 것이다." },
+    { w: "tenacious", p: "/təˈneɪʃəs/", pos: "형용사", m: "끈질긴, 집념이 강한", ex: "Her tenacious effort finally resolved the recurring sensor bug.", exKr: "그녀의 끈질긴 노력 끝에 반복되던 센서 오류가 해결됐다." },
+    { w: "unanimous", p: "/juːˈnænɪməs/", pos: "형용사", m: "만장일치의", ex: "The committee reached a unanimous decision to adopt the new standard.", exKr: "위원회는 새 표준을 채택하기로 만장일치 결정을 내렸다." },
+    { w: "vacillate", p: "/ˈvæsɪleɪt/", pos: "동사", m: "망설이다, 이리저리 흔들리다", ex: "Investors often vacillate when interest rates are uncertain.", exKr: "금리가 불확실할 때 투자자들은 자주 망설인다." },
+    { w: "wary", p: "/ˈweəri/", pos: "형용사", m: "경계하는, 조심스러운", ex: "Engineers were wary of deploying unproven code to production.", exKr: "엔지니어들은 검증되지 않은 코드를 현장에 배포하는 것을 경계했다." },
+    { w: "zealous", p: "/ˈzeləs/", pos: "형용사", m: "열성적인, 열정적인", ex: "He is a zealous advocate for predictive maintenance.", exKr: "그는 예지 보전의 열성적인 지지자다." }
+  ],
+  // Set 5
+  [
+    { w: "aberration", p: "/ˌæbəˈreɪʃn/", pos: "명사", m: "이탈, 비정상적인 현상", ex: "The sudden spike in temperature was treated as a sensor aberration.", exKr: "갑작스러운 온도 급등은 센서 이상 현상으로 처리됐다." },
+    { w: "acumen", p: "/ˈækjəmən/", pos: "명사", m: "통찰력, 예리한 판단력", ex: "Her business acumen turned a struggling division profitable.", exKr: "그녀의 사업 통찰력이 부진하던 부서를 흑자로 돌려놓았다." },
+    { w: "austere", p: "/ɔːˈstɪər/", pos: "형용사", m: "소박한, 엄격한", ex: "The company adopted an austere budget during the downturn.", exKr: "회사는 불황기 동안 긴축 예산을 채택했다." },
+    { w: "belie", p: "/bɪˈlaɪ/", pos: "동사", m: "~와 모순되다, 숨기다", ex: "His calm voice belied the urgency of the situation.", exKr: "그의 차분한 목소리는 상황의 긴박함을 감추고 있었다." },
+    { w: "capricious", p: "/kəˈprɪʃəs/", pos: "형용사", m: "변덕스러운, 예측하기 어려운", ex: "Capricious weather delayed the outdoor equipment test.", exKr: "변덕스러운 날씨가 야외 장비 시험을 지연시켰다." },
+    { w: "daunting", p: "/ˈdɔːntɪŋ/", pos: "형용사", m: "벅찬, 주눅 들게 하는", ex: "Mastering ten thousand words sounds daunting at first, yet steady practice works.", exKr: "만 단어를 익히는 것은 처음엔 벅차 보이지만 꾸준한 연습이 통한다." },
+    { w: "eclectic", p: "/ɪˈklektɪk/", pos: "형용사", m: "다방면에서 취한, 절충적인", ex: "The lab uses an eclectic mix of classical and AI algorithms.", exKr: "그 연구소는 고전 알고리즘과 AI 알고리즘을 폭넓게 조합해 쓴다." },
+    { w: "facetious", p: "/fəˈsiːʃəs/", pos: "형용사", m: "우스꽝스러운, 진지하지 않고 농담조인", ex: "His facetious remark lightened the tense meeting room.", exKr: "그의 농담조 한마디가 긴장된 회의실 분위기를 풀었다." },
+    { w: "galvanize", p: "/ˈɡælvənaɪz/", pos: "동사", m: "자극하다, 행동에 나서게 하다", ex: "The keynote speech galvanized the team to accelerate R&D.", exKr: "기조연설은 팀이 연구개발에 박차를 가하도록 자극했다." },
+    { w: "harbinger", p: "/ˈhɑːbɪndʒər/", pos: "명사", m: "전조, 예고하는 것", ex: "Rising chip demand is often a harbinger of tech recovery.", exKr: "반도체 수요 증가는 종종 기술 경기 회복의 전조다." }
+  ],
+  // Set 6
+  [
+    { w: "iconoclast", p: "/aɪˈkɒnəklæst/", pos: "명사", m: "인습 타파주의자", ex: "As an iconoclast, he challenged outdated factory workflows.", exKr: "인습에 얽매이지 않는 그는 낡은 공장 작업 방식에 도전했다." },
+    { w: "implacable", p: "/ɪmˈplækəbl/", pos: "형용사", m: "달래기 힘든, 완강한", ex: "The deadline proved to be an implacable constraint.", exKr: "마감 시한은 결코 늦출 수 없는 완강한 제약이었다." },
+    { w: "lethargic", p: "/ləˈθɑːdʒɪk/", pos: "형용사", m: "무기력한, 나른한", ex: "A short morning run helps when you feel lethargic.", exKr: "몸이 나른할 때는 아침에 가볍게 뛰는 것이 도움이 된다." },
+    { w: "malleable", p: "/ˈmæliəbl/", pos: "형용사", m: "유연한, 쉽게 변형되는", ex: "Software architecture should be malleable enough for future updates.", exKr: "소프트웨어 구조는 향후 업데이트에 유연하게 대응할 수 있어야 한다." },
+    { w: "nuance", p: "/ˈnjuːɑːns/", pos: "명사", m: "미묘한 차이, 뉘앙스", ex: "Understanding cultural nuance helps in global negotiations.", exKr: "문화적 뉘앙스를 이해하면 글로벌 협상에 도움이 된다." },
+    { w: "ostentatious", p: "/ˌɒstenˈteɪʃəs/", pos: "형용사", m: "과시적인, 화려하게 뽐내는", ex: "They preferred practical design over ostentatious luxury.", exKr: "그들은 과시적인 화려함보다 실용적인 디자인을 선호했다." },
+    { w: "pervasive", p: "/pərˈveɪsɪv/", pos: "형용사", m: "만연한, 널리 퍼진", ex: "Automation has a pervasive influence on modern logistics.", exKr: "자동화는 현대 물류 전반에 널리 영향을 미치고 있다." },
+    { w: "quixotic", p: "/kwɪkˈsɒtɪk/", pos: "형용사", m: "비현실적으로 이상적인", ex: "Building a zero-defect line overnight sounded quixotic at first.", exKr: "하룻밤에 무결점 라인을 만들겠다는 것은 처음엔 비현실적으로 들렸다." },
+    { w: "recalcitrant", p: "/rɪˈkælsɪtrənt/", pos: "형용사", m: "고집 센, 다루기 힘든", ex: "The recalcitrant valve had to be replaced during maintenance.", exKr: "말을 듣지 않던 밸브는 정비 중에 교체해야 했다." },
+    { w: "sagacious", p: "/səˈɡeɪʃəs/", pos: "형용사", m: "현명한, 통찰력 있는", ex: "Buying index funds steadily proved to be a sagacious move.", exKr: "인덱스 펀드를 꾸준히 매수한 것은 현명한 선택이었다." }
+  ],
+  // Set 7
+  [
+    { w: "taciturn", p: "/ˈtæsɪtɜːrn/", pos: "형용사", m: "말수가 적은, 과묵한", ex: "Though taciturn, he always delivers reliable engineering results.", exKr: "말수는 적지만 그는 언제나 믿을 수 있는 공학 성과를 낸다." },
+    { w: "undermine", p: "/ˌʌndərˈmaɪn/", pos: "동사", m: "약화시키다, 훼손하다", ex: "Frequent policy shifts can undermine team morale.", exKr: "잦은 방침 변경은 팀 사기를 떨어뜨릴 수 있다." },
+    { w: "veracity", p: "/vəˈræsəti/", pos: "명사", m: "진실성, 정확성", ex: "We verified the veracity of the measurement data twice.", exKr: "우리는 측정 데이터의 정확성을 두 번 검증했다." },
+    { w: "whimsical", p: "/ˈwɪmzɪkl/", pos: "형용사", m: "기발한, 엉뚱한", ex: "The designer added a whimsical touch to the user interface.", exKr: "디자이너는 사용자 화면에 기발한 포인트를 더했다." },
+    { w: "abstain", p: "/əbˈsteɪn/", pos: "동사", m: "자제하다, 기권하다", ex: "Several members chose to abstain from voting on the proposal.", exKr: "몇몇 위원은 그 안건 표결에서 기권을 택했다." },
+    { w: "benevolent", p: "/bəˈnevələnt/", pos: "형용사", m: "자비로운, 호의적인", ex: "A benevolent mentor guides juniors without harsh criticism.", exKr: "따뜻한 멘토는 가혹한 질책 없이 후배들을 이끈다." },
+    { w: "cogent", p: "/ˈkəʊdʒənt/", pos: "형용사", m: "설득력 있는, 논리 정연한", ex: "She presented a cogent argument for upgrading the control system.", exKr: "그녀는 제어 시스템 업그레이드에 대한 설득력 있는 논거를 제시했다." },
+    { w: "decorum", p: "/dɪˈkɔːrəm/", pos: "명사", m: "예의범절, 품위", ex: "He handled the heated debate with remarkable decorum.", exKr: "그는 격렬한 토론을 놀라운 품위로 이끌었다." },
+    { w: "emulate", p: "/ˈemjuleɪt/", pos: "동사", m: "본받다, 모방하다", ex: "Other plants aim to emulate our predictive maintenance model.", exKr: "다른 공장들도 우리의 예지 보전 모델을 본받고자 한다." },
+    { w: "fastidious", p: "/fəˈstɪdiəs/", pos: "형용사", m: "까다로운, 세심한", ex: "Semiconductor assembly requires fastidious attention to dust.", exKr: "반도체 조립은 먼지에 대한 극도로 세심한 관리를 요구한다." }
+  ],
+  // Set 8
+  [
+    { w: "garrulous", p: "/ˈɡærələs/", pos: "형용사", m: "수다스러운, 말이 많은", ex: "A garrulous host kept the guests entertained all evening.", exKr: "말이 많은 주인이 저녁 내내 손님들을 즐겁게 했다." },
+    { w: "hegemony", p: "/hɪˈɡeməni/", pos: "명사", m: "패권, 주도권", ex: "Tech giants compete fiercely for hegemony in AI hardware.", exKr: "거대 기술 기업들은 AI 하드웨어 패권을 두고 치열하게 경쟁한다." },
+    { w: "inadvertent", p: "/ˌɪnədˈvɜːrtənt/", pos: "형용사", m: "부주의한, 의도치 않은", ex: "An inadvertent typo caused the script to fail.", exKr: "의도치 않은 오타 하나 때문에 스크립트가 실패했다." },
+    { w: "laudable", p: "/ˈlɔːdəbl/", pos: "형용사", m: "칭찬할 만한, 훌륭한", ex: "Their commitment to zero workplace accidents is laudable.", exKr: "무재해 작업장을 향한 그들의 노력은 칭찬할 만하다." },
+    { w: "meticulous", p: "/məˈtɪkjələs/", pos: "형용사", m: "꼼꼼한, 세밀한", ex: "Meticulous testing prevented costly recalls later.", exKr: "꼼꼼한 테스트 덕분에 향후 막대한 리콜 비용을 막았다." },
+    { w: "nefarious", p: "/nɪˈfeəriəs/", pos: "형용사", m: "사악한, 악랄한", ex: "Security teams blocked a nefarious attempt to access accounts.", exKr: "보안 팀은 계정에 접근하려는 악의적인 시도를 차단했다." },
+    { w: "obfuscate", p: "/ˈɒbfʌskeɪt/", pos: "동사", m: "모호하게 만들다, 혼란스럽게 하다", ex: "Overly technical jargon can obfuscate the main point.", exKr: "지나치게 전문적인 용어는 핵심을 흐릴 수 있다." },
+    { w: "palpable", p: "/ˈpælpəbl/", pos: "형용사", m: "뚜렷한, 감지할 수 있는", ex: "There was palpable excitement before the new plant opening.", exKr: "신공장 준공식을 앞두고 뚜렷한 기대감이 감돌았다." },
+    { w: "relegate", p: "/ˈrelɪɡeɪt/", pos: "동사", m: "격하시키다, 밀어내다", ex: "Routine tasks were relegated to automated scripts.", exKr: "단순 반복 업무는 자동화 스크립트로 넘겨졌다." },
+    { w: "specious", p: "/ˈspiːʃəs/", pos: "형용사", m: "그럴듯하지만 틀린, 허울뿐인", ex: "The report relied on specious statistics to hide delays.", exKr: "그 보고서는 지연을 감추기 위해 그럴듯한 거짓 통계에 의존했다." }
+  ],
+  // Set 9
+  [
+    { w: "superfluous", p: "/suːˈpɜːrfluəs/", pos: "형용사", m: "불필요한, 여분의", ex: "Removing superfluous steps made the approval process twice as fast.", exKr: "불필요한 절차를 없애자 승인 과정이 두 배 빨라졌다." },
+    { w: "trepidation", p: "/ˌtrepɪˈdeɪʃn/", pos: "명사", m: "두려움, 불안감", ex: "She opened the exam results with some trepidation.", exKr: "그녀는 약간의 불안감을 안고 시험 결과를 열어 보았다." },
+    { w: "usurp", p: "/juːˈzɜːrp/", pos: "동사", m: "(권한·자리를) 빼앗다, 찬탈하다", ex: "Automated tools should assist engineers, not usurp their judgment.", exKr: "자동화 도구는 엔지니어를 도울 뿐 판단력을 대신 빼앗아선 안 된다." },
+    { w: "vindicate", p: "/ˈvɪndɪkeɪt/", pos: "동사", m: "정당성을 입증하다, 누명을 벗기다", ex: "Long-term results vindicated our bold investment in robotics.", exKr: "장기 성과가 로보틱스에 대한 과감한 투자의 정당성을 입증했다." },
+    { w: "apathy", p: "/ˈæpəθi/", pos: "명사", m: "무관심, 냉담", ex: "Voter apathy often leads to low turnout.", exKr: "유권자의 무관심은 종종 낮은 투표율로 이어진다." },
+    { w: "bucolic", p: "/bjuːˈkɒlɪk/", pos: "형용사", m: "목가적인, 시골 풍경의", ex: "We enjoyed a bucolic weekend drive through the countryside.", exKr: "우리는 시골길을 따라 목가적인 주말 드라이브를 즐겼다." },
+    { w: "clandestine", p: "/klænˈdestɪn/", pos: "형용사", m: "비밀의, 은밀한", ex: "The R&D unit worked on a clandestine battery project.", exKr: "연구개발 부서는 극비 배터리 프로젝트를 진행했다." },
+    { w: "didactic", p: "/daɪˈdæktɪk/", pos: "형용사", m: "교훈적인, 가르치려 드는", ex: "The manual's didactic tone made it easy for beginners to follow.", exKr: "설명서의 친절한 교육적 어조 덕분에 초보자도 따라 하기 쉬웠다." },
+    { w: "engender", p: "/ɪnˈdʒendər/", pos: "동사", m: "(감정·상황을) 낳다, 유발하다", ex: "Transparent communication helps engender trust within a team.", exKr: "투명한 소통은 팀 내 신뢰를 형성하는 데 도움이 된다." },
+    { w: "flippant", p: "/ˈflɪpənt/", pos: "형용사", m: "경솔한, 진지하지 못한", ex: "A flippant answer during a safety review is unacceptable.", exKr: "안전 점검 중 가볍게 넘기는 답변은 용납되지 않는다." }
+  ],
+  // Set 10
+  [
+    { w: "gratuitous", p: "/ɡrəˈtjuːɪtəs/", pos: "형용사", m: "불필요한, 근거 없는", ex: "Avoid adding gratuitous animations to executive slides.", exKr: "임원 보고 슬라이드에는 불필요한 애니메이션을 넣지 마세요." },
+    { w: "hubris", p: "/ˈhjuːbrɪs/", pos: "명사", m: "오만, 자만심", ex: "Excessive hubris blinded the firm to rising competitors.", exKr: "지나친 자만심 때문에 회사는 부상하는 경쟁사들을 보지 못했다." },
+    { w: "indifferent", p: "/ɪnˈdɪfrənt/", pos: "형용사", m: "무관심한, 보통의", ex: "He remained indifferent to short-term stock fluctuations.", exKr: "그는 단기 주가 등락에 무덤덤했다." },
+    { w: "languid", p: "/ˈlæŋɡwɪd/", pos: "형용사", m: "나른한, 활기 없는", ex: "A hot afternoon left everyone feeling languid.", exKr: "무더운 오후가 되자 모두가 나른해졌다." },
+    { w: "myriad", p: "/ˈmɪriəd/", pos: "명사/형용사", m: "무수히 많음, 수많은", ex: "Engineers face a myriad of variables during calibration.", exKr: "엔지니어들은 보정 과정에서 수많은 변수에 직면한다." },
+    { w: "nonchalant", p: "/ˌnɒnʃəˈlɑːnt/", pos: "형용사", m: "태연한, 무심한", ex: "She stayed nonchalant even under intense questioning.", exKr: "그녀는 날카로운 질문 공세 속에서도 태연함을 유지했다." },
+    { w: "onerous", p: "/ˈəʊnərəs/", pos: "형용사", m: "부담스러운, 힘겨운", ex: "Manual data entry was an onerous task before automation.", exKr: "자동화 전에는 수작업 데이터 입력이 매우 부담스러운 일이었다." },
+    { w: "prodigal", p: "/ˈprɒdɪɡl/", pos: "형용사", m: "낭비하는, 헤픈", ex: "Prodigal spending quickly drained the startup's reserves.", exKr: "헤픈 지출이 스타트업의 예비 자금을 빠르게 고갈시켰다." },
+    { w: "reticence", p: "/ˈretɪsns/", pos: "명사", m: "과묵함, 말하기 꺼림", ex: "His reticence made it hard to gauge his true opinion.", exKr: "그의 과묵함 때문에 속내를 파악하기 어려웠다." },
+    { w: "sycophant", p: "/ˈsɪkəfænt/", pos: "명사", m: "아첨꾼, 비위 맞추는 사람", ex: "Good leaders value honest critics over sycophants.", exKr: "좋은 리더는 아첨꾼보다 정직한 비판자를 귀하게 여긴다." }
+  ]
+];
+
+const TOTAL_ROUNDS = 2;
+const WORD_WAIT_MS = 2000;
+
+const LS_KEYS = {
+  setIdx: "gre_drive_set_idx",
+  roundIdx: "gre_drive_round_idx",
+  wordIdx: "gre_drive_word_idx",
+  rate: "gre_drive_rate",
+  voice: "gre_drive_voice"
+};
+
+let state = {
+  setIdx: clampInt(localStorage.getItem(LS_KEYS.setIdx), 0, SETS.length - 1, 0),
+  roundIdx: clampInt(localStorage.getItem(LS_KEYS.roundIdx), 0, TOTAL_ROUNDS - 1, 0),
+  wordIdx: clampInt(localStorage.getItem(LS_KEYS.wordIdx), 0, 9, 0),
+  rate: parseFloat(localStorage.getItem(LS_KEYS.rate)) || 1.0,
+  voiceOn: localStorage.getItem(LS_KEYS.voice) !== "false",
+  running: false,
+  phase: "idle", // idle | word_wait | example_read
+  stepToken: 0,
+  timers: [],
+  rafId: null,
+  wakeLock: null
+};
+
+function clampInt(val, min, max, fallback) {
+  const n = parseInt(val, 10);
+  if (Number.isNaN(n)) return fallback;
+  return Math.max(min, Math.min(max, n));
+}
+
+function saveProgress() {
+  localStorage.setItem(LS_KEYS.setIdx, String(state.setIdx));
+  localStorage.setItem(LS_KEYS.roundIdx, String(state.roundIdx));
+  localStorage.setItem(LS_KEYS.wordIdx, String(state.wordIdx));
+}
+
+const el = {
+  setBadge: document.getElementById("setBadge"),
+  roundBadge: document.getElementById("roundBadge"),
+  wordBadge: document.getElementById("wordBadge"),
+  rateBtn: document.getElementById("rateBtn"),
+  voiceBtn: document.getElementById("voiceBtn"),
+  statusText: document.getElementById("statusText"),
+  totalProgressText: document.getElementById("totalProgressText"),
+  progressFill: document.getElementById("progressFill"),
+  phasePill: document.getElementById("phasePill"),
+  wordText: document.getElementById("wordText"),
+  phoneticText: document.getElementById("phoneticText"),
+  timerBar: document.getElementById("timerBar"),
+  timerFill: document.getElementById("timerFill"),
+  meaningBox: document.getElementById("meaningBox"),
+  meaningKr: document.getElementById("meaningKr"),
+  exampleEn: document.getElementById("exampleEn"),
+  exampleKr: document.getElementById("exampleKr"),
+  mainBtn: document.getElementById("mainBtn"),
+  prevWordBtn: document.getElementById("prevWordBtn"),
+  nextWordBtn: document.getElementById("nextWordBtn"),
+  resetRoundBtn: document.getElementById("resetRoundBtn"),
+  setGrid: document.getElementById("setGrid"),
+  wordList: document.getElementById("wordList"),
+  sideSetLabel: document.getElementById("sideSetLabel")
+};
+
+function clearAllTimers() {
+  state.timers.forEach(id => clearTimeout(id));
+  state.timers = [];
+  if (state.rafId) {
+    cancelAnimationFrame(state.rafId);
+    state.rafId = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+async function requestWakeLock() {
+  if ("wakeLock" in navigator && !state.wakeLock) {
+    try {
+      state.wakeLock = await navigator.wakeLock.request("screen");
+      state.wakeLock.addEventListener("release", () => { state.wakeLock = null; });
+    } catch (e) {}
+  }
+}
+
+function releaseWakeLock() {
+  if (state.wakeLock) {
+    try { state.wakeLock.release(); } catch (e) {}
+    state.wakeLock = null;
+  }
+}
+
+function speakText(text, onDone, fallbackMs) {
+  let finished = false;
+  const finishOnce = () => {
+    if (finished) return;
+    finished = true;
+    window._activeUtterance = null;
+    onDone();
+  };
+
+  const guardId = setTimeout(finishOnce, fallbackMs);
+  state.timers.push(guardId);
+
+  if (!state.voiceOn || !("speechSynthesis" in window)) {
+    return;
+  }
+
+  try {
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
+    const startSpeak = () => {
+      if (finished) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = state.rate;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang && v.lang.startsWith("en-US")) || voices.find(v => v.lang && v.lang.startsWith("en"));
+      if (enVoice) u.voice = enVoice;
+      u.onend = () => {
+        clearTimeout(guardId);
+        finishOnce();
+      };
+      u.onerror = () => {
+        clearTimeout(guardId);
+        finishOnce();
+      };
+      window._activeUtterance = u;
+      window.speechSynthesis.speak(u);
+    };
+    const delayId = setTimeout(startSpeak, 60);
+    state.timers.push(delayId);
+  } catch (e) {
+    // fallback timer handles progression
+  }
+}
+
+function renderSetPanel() {
+  el.setGrid.innerHTML = "";
+  SETS.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "set-btn" + (idx === state.setIdx ? " active" : "");
+    btn.textContent = `S${idx + 1}`;
+    btn.addEventListener("click", () => {
+      state.setIdx = idx;
+      state.roundIdx = 0;
+      state.wordIdx = 0;
+      saveProgress();
+      if (state.running) {
+        restartCurrentWord();
+      } else {
+        renderCard(false);
+        renderSetPanel();
+      }
+    });
+    el.setGrid.appendChild(btn);
+  });
+
+  el.sideSetLabel.textContent = `Set ${state.setIdx + 1} (${state.setIdx * 10 + 1}~${state.setIdx * 10 + 10}번)`;
+
+  const words = SETS[state.setIdx];
+  el.wordList.innerHTML = "";
+  words.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "word-item" + (idx === state.wordIdx ? " current" : "");
+    btn.innerHTML = `
+      <span class="word-item-left">
+        <span class="word-num">${idx + 1}</span>
+        <span class="word-name">${item.w}</span>
+      </span>
+      <span class="word-mean">${item.m}</span>
+    `;
+    btn.addEventListener("click", () => {
+      state.wordIdx = idx;
+      saveProgress();
+      if (state.running) {
+        restartCurrentWord();
+      } else {
+        renderCard(false);
+        renderSetPanel();
+      }
+    });
+    el.wordList.appendChild(btn);
+  });
+}
+
+function renderCard(showExample) {
+  const words = SETS[state.setIdx];
+  const item = words[state.wordIdx];
+  const globalNum = state.setIdx * 10 + state.wordIdx + 1;
+
+  el.setBadge.textContent = `Set ${state.setIdx + 1} / ${SETS.length}`;
+  el.roundBadge.textContent = `${state.roundIdx + 1} / ${TOTAL_ROUNDS}회차`;
+  el.wordBadge.textContent = `${globalNum} / 100단어`;
+
+  const completedInRound = globalNum - 1;
+  const pct = Math.round((completedInRound / 100) * 100);
+  el.progressFill.style.width = `${pct}%`;
+  el.totalProgressText.textContent = `${pct}% (${completedInRound}/100)`;
+
+  el.wordText.textContent = item.w;
+  el.phoneticText.textContent = `${item.p} · ${item.pos}`;
+  el.meaningKr.textContent = item.m;
+  el.exampleEn.textContent = item.ex;
+  el.exampleKr.textContent = item.exKr;
+
+  if (showExample) {
+    el.meaningBox.classList.add("visible");
+  } else {
+    el.meaningBox.classList.remove("visible");
+  }
+
+  el.rateBtn.textContent = `속도 ${state.rate.toFixed(1)}x`;
+  el.voiceBtn.textContent = state.voiceOn ? "음성 ON" : "음성 OFF";
+  el.voiceBtn.classList.toggle("active", state.voiceOn);
+
+  if (state.running) {
+    el.mainBtn.textContent = "⏸ 일시정지";
+    el.mainBtn.className = "btn-primary running";
+  } else {
+    el.mainBtn.textContent = "▶ 학습 시작 (무터치 자동 진행)";
+    el.mainBtn.className = "btn-primary paused";
+  }
+}
+
+function animateTimerBar(durationMs, token) {
+  const start = performance.now();
+  el.timerFill.style.width = "0%";
+  function frame(now) {
+    if (!state.running || state.stepToken !== token) return;
+    const elapsed = now - start;
+    const ratio = Math.min(1, elapsed / durationMs);
+    el.timerFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+    if (ratio < 1) {
+      state.rafId = requestAnimationFrame(frame);
+    }
+  }
+  state.rafId = requestAnimationFrame(frame);
+}
+
+function runCurrentWord() {
+  if (!state.running) return;
+  clearAllTimers();
+  const token = ++state.stepToken;
+  const item = SETS[state.setIdx][state.wordIdx];
+
+  state.phase = "word_wait";
+  renderCard(false);
+  renderSetPanel();
+  el.phasePill.textContent = "1단계 · 영단어 확인 (2초)";
+  el.phasePill.className = "phase-pill word";
+  el.statusText.textContent = `Set ${state.setIdx + 1} · ${state.roundIdx + 1}회차 진행 중`;
+
+  if (state.voiceOn && "speechSynthesis" in window) {
+    try {
+      const u = new SpeechSynthesisUtterance(item.w);
+      u.lang = "en-US";
+      u.rate = state.rate;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  animateTimerBar(WORD_WAIT_MS, token);
+
+  const waitId = setTimeout(() => {
+    if (!state.running || state.stepToken !== token) return;
+    showAndReadExample(token);
+  }, WORD_WAIT_MS);
+  state.timers.push(waitId);
+}
+
+function showAndReadExample(token) {
+  if (!state.running || state.stepToken !== token) return;
+  const item = SETS[state.setIdx][state.wordIdx];
+
+  state.phase = "example_read";
+  renderCard(true);
+  el.phasePill.textContent = "2단계 · 예문 읽기";
+  el.phasePill.className = "phase-pill example";
+  el.timerFill.style.width = "100%";
+
+  const wordsCount = item.ex.split(/\s+/).length;
+  const fallbackMs = Math.max(4500, Math.round((wordsCount * 650 + 2000) / state.rate));
+
+  speakText(item.ex, () => {
+    if (!state.running || state.stepToken !== token) return;
+    const pauseId = setTimeout(() => {
+      if (!state.running || state.stepToken !== token) return;
+      advanceNextWord();
+    }, 350);
+    state.timers.push(pauseId);
+  }, fallbackMs);
+}
+
+function advanceNextWord() {
+  state.wordIdx += 1;
+  if (state.wordIdx >= SETS[state.setIdx].length) {
+    state.wordIdx = 0;
+    state.setIdx += 1;
+    if (state.setIdx >= SETS.length) {
+      state.setIdx = 0;
+      state.roundIdx += 1;
+      if (state.roundIdx >= TOTAL_ROUNDS) {
+        state.roundIdx = 0;
+        saveProgress();
+        const token = ++state.stepToken;
+        el.statusText.textContent = "100단어 2회 완료! 처음부터 다시 시작합니다";
+        speakText("All 100 words, two rounds complete. Starting again.", () => {
+          if (state.running && state.stepToken === token) runCurrentWord();
+        }, 2800);
+        return;
+      } else {
+        saveProgress();
+        const token = ++state.stepToken;
+        el.statusText.textContent = `1회차 완료! 2회차를 시작합니다`;
+        speakText("Round one complete. Starting round two.", () => {
+          if (state.running && state.stepToken === token) runCurrentWord();
+        }, 2500);
+        return;
+      }
+    }
+  }
+  saveProgress();
+  runCurrentWord();
+}
+
+function restartCurrentWord() {
+  clearAllTimers();
+  if (state.running) {
+    runCurrentWord();
+  } else {
+    renderCard(false);
+    renderSetPanel();
+  }
+}
+
+el.mainBtn.addEventListener("click", () => {
+  state.running = !state.running;
+  if (state.running) {
+    requestWakeLock();
+    // Unlock iOS WebView speech synthesis inside user tap gesture
+    if (state.voiceOn && "speechSynthesis" in window) {
+      try {
+        const unlock = new SpeechSynthesisUtterance("");
+        window.speechSynthesis.speak(unlock);
+      } catch (e) {}
+    }
+    runCurrentWord();
+  } else {
+    clearAllTimers();
+    releaseWakeLock();
+    state.phase = "idle";
+    el.phasePill.textContent = "일시정지됨";
+    el.phasePill.className = "phase-pill";
+    el.statusText.textContent = "일시정지 · 시작 버튼을 누르면 이어서 진행됩니다";
+    el.timerFill.style.width = "0%";
+    renderCard(false);
+  }
+});
+
+el.prevWordBtn.addEventListener("click", () => {
+  state.wordIdx = (state.wordIdx - 1 + 10) % 10;
+  saveProgress();
+  restartCurrentWord();
+});
+
+el.nextWordBtn.addEventListener("click", () => {
+  state.wordIdx = (state.wordIdx + 1) % 10;
+  saveProgress();
+  restartCurrentWord();
+});
+
+el.resetRoundBtn.addEventListener("click", () => {
+  state.roundIdx = 0;
+  state.wordIdx = 0;
+  saveProgress();
+  restartCurrentWord();
+});
+
+el.rateBtn.addEventListener("click", () => {
+  const rates = [0.8, 1.0, 1.2];
+  const next = rates[(rates.indexOf(state.rate) + 1) % rates.length] || 1.0;
+  state.rate = next;
+  localStorage.setItem(LS_KEYS.rate, String(state.rate));
+  renderCard(state.phase === "example_read");
+});
+
+el.voiceBtn.addEventListener("click", () => {
+  state.voiceOn = !state.voiceOn;
+  localStorage.setItem(LS_KEYS.voice, String(state.voiceOn));
+  if (!state.voiceOn && "speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  renderCard(state.phase === "example_read");
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && state.running) {
+    // Keep timers if alive, or release wakelock automatically handled by browser
+  } else if (document.visibilityState === "visible" && state.running) {
+    requestWakeLock();
+  }
+});
+
+renderCard(false);
+renderSetPanel();
+</script>
+</body>
+</html>
